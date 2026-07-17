@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>MamaVR AI — VR Education</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥽</text></svg>" />
+  <!-- A-Frame is vendored locally so VR works with no internet connection -->
+  <script src="vendor/aframe.min.js"></script>
+  <style>
+    /* Overlay hint shown briefly on entry; the scene itself is full-screen. */
+    #vr-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(20, 24, 36, 0.85);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      z-index: 10;
+      max-width: 90vw;
+      text-align: center;
+      transition: opacity 1.2s ease;
+    }
+    #vr-hint.fade { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="vr-hint">Loading VR scene…</div>
+
+  <!--
+    Gaze-based interaction for Google Cardboard: the camera carries a
+    ring cursor with fuse enabled, so looking at a button for ~1.2s
+    activates it (no controller needed). Touch/click also works in 2D.
+  -->
+  <a-scene vr-mode-ui="enabled: true" renderer="antialias: true; colorManagement: true">
+    <!-- a-camera already applies the default 1.6 m eye height -->
+    <a-entity id="cameraRig">
+      <a-camera look-controls wasd-controls-enabled="false">
+        <a-cursor
+          fuse="true"
+          fuse-timeout="1200"
+          raycaster="objects: .clickable"
+          material="color: #ffffff; shader: flat"
+          animation__fusing="property: scale; startEvents: fusing; easing: easeInCubic; dur: 1200; from: 1 1 1; to: 0.4 0.4 0.4"
+          animation__reset="property: scale; startEvents: mouseleave; dur: 150; to: 1 1 1">
+        </a-cursor>
+      </a-camera>
+    </a-entity>
+
+    <!-- Everything else is built procedurally by js/vr.js -->
+    <a-entity id="world"></a-entity>
+  </a-scene>
+
+  <script src="js/storage.js"></script>
+  <script src="js/vr-scenes.js"></script>
+  <script src="js/vr.js"></script>
+</body>
+</html>

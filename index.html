@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>MamaVR AI — Antenatal Risk Assessment</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤰</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============================ HOME ============================ -->
+  <section id="screen-home" class="screen active">
+    <header class="hero">
+      <div class="hero-icon">🤰</div>
+      <h1>MamaVR AI</h1>
+      <p class="tagline">Antenatal risk assessment &amp; VR education<br />Works fully offline</p>
+    </header>
+    <div class="stack" id="home-actions">
+      <!-- Buttons injected by app.js (reusable bigButton component) -->
+    </div>
+    <footer class="footnote">
+      Rule-based on WHO / Ghana Health Service danger-sign guidance.<br />
+      Educational prototype — not a substitute for clinical judgement.
+    </footer>
+  </section>
+
+  <!-- ======================== DATA ENTRY ========================== -->
+  <section id="screen-form" class="screen">
+    <header class="topbar">
+      <button type="button" class="btn-back" data-nav="home" aria-label="Back">←</button>
+      <h2>New Assessment</h2>
+    </header>
+
+    <form id="patient-form" class="form" novalidate>
+      <div class="form-row">
+        <label for="f-name">Client name / ID <span class="optional">(optional)</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="off" placeholder="e.g. Abena K." />
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="f-age">Age (years)</label>
+          <input id="f-age" name="age" type="number" inputmode="numeric" min="10" max="60" required />
+        </div>
+        <div class="form-row">
+          <label for="f-ga">Gestational age (weeks)</label>
+          <input id="f-ga" name="gestationalAge" type="number" inputmode="numeric" min="4" max="44" required />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="f-sys">BP systolic (mmHg)</label>
+          <input id="f-sys" name="systolic" type="number" inputmode="numeric" min="60" max="260" required />
+        </div>
+        <div class="form-row">
+          <label for="f-dia">BP diastolic (mmHg)</label>
+          <input id="f-dia" name="diastolic" type="number" inputmode="numeric" min="30" max="180" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="f-bleeding">🩸 Vaginal bleeding</label>
+        <select id="f-bleeding" name="bleeding" required>
+          <option value="none">None</option>
+          <option value="spotting">Spotting / light</option>
+          <option value="heavy">Heavy</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="f-headache">🤕 Headache</label>
+        <select id="f-headache" name="headache" required>
+          <option value="none">None</option>
+          <option value="mild">Mild / occasional</option>
+          <option value="severe">Severe / persistent</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="f-movement">👶 Fetal movement</label>
+        <select id="f-movement" name="fetalMovement" required>
+          <option value="normal">Normal</option>
+          <option value="reduced">Reduced</option>
+          <option value="absent">None felt</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="f-swelling">🦶 Swelling</label>
+        <select id="f-swelling" name="swelling" required>
+          <option value="none">None</option>
+          <option value="feet">Feet / ankles only</option>
+          <option value="face_hands">Face or hands</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="f-pain">😖 Abdominal pain</label>
+        <select id="f-pain" name="abdominalPain" required>
+          <option value="none">None</option>
+          <option value="mild">Mild</option>
+          <option value="severe">Severe / constant</option>
+        </select>
+      </div>
+
+      <fieldset class="toggles">
+        <legend>Other signs (tap all that apply)</legend>
+        <label class="toggle"><input type="checkbox" name="blurredVision" /> 👁️ Blurred vision</label>
+        <label class="toggle"><input type="checkbox" name="fever" /> 🌡️ Fever</label>
+        <label class="toggle"><input type="checkbox" name="convulsions" /> ⚡ Convulsions / fits</label>
+        <label class="toggle"><input type="checkbox" name="previousComplications" /> 📋 Previous pregnancy complications</label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-big btn-primary">
+          <span class="btn-icon">🧠</span><span class="btn-label">Assess Risk</span>
+        </button>
+        <button type="button" id="btn-load-sample" class="btn-big btn-ghost">
+          <span class="btn-icon">📂</span><span class="btn-label">Load sample patient</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ========================= RESULT ============================= -->
+  <section id="screen-result" class="screen">
+    <header class="topbar">
+      <button type="button" class="btn-back" data-nav="home" aria-label="Back">←</button>
+      <h2>Assessment Result</h2>
+    </header>
+    <div id="result-body" class="result-body">
+      <!-- Filled by app.js: badge, confidence, action, explanations -->
+    </div>
+  </section>
+
+  <!-- ========================= RECORDS ============================ -->
+  <section id="screen-records" class="screen">
+    <header class="topbar">
+      <button type="button" class="btn-back" data-nav="home" aria-label="Back">←</button>
+      <h2>Saved Records</h2>
+    </header>
+    <div id="records-list" class="records-list"></div>
+    <div class="stack">
+      <button type="button" id="btn-clear-records" class="btn-big btn-ghost">
+        <span class="btn-icon">🗑️</span><span class="btn-label">Clear all records</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================== ABOUT ============================= -->
+  <section id="screen-about" class="screen">
+    <header class="topbar">
+      <button type="button" class="btn-back" data-nav="home" aria-label="Back">←</button>
+      <h2>How the AI works</h2>
+    </header>
+    <div class="about-body">
+      <p>
+        MamaVR AI uses a <strong>transparent rule-based engine</strong> — not a
+        black-box model. Every danger sign below adds a weighted score, and any
+        <em>critical</em> sign immediately raises the assessment to High risk.
+        The result screen always lists exactly which rules fired and why.
+      </p>
+      <div id="rules-list"></div>
+    </div>
+  </section>
+
+  <!-- Scripts: plain globals so everything runs from file:// offline -->
+  <script src="data/samplePatients.js"></script>
+  <script src="js/riskEngine.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
